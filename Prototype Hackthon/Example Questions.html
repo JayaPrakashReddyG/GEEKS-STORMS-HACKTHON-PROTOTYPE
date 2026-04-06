@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Example Questions - AI Learning Assistant</title>
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:"Segoe UI", Arial, sans-serif;
+    }
+    body{
+      background:#0b1020;
+      color:white;
+      min-height:100vh;
+    }
+    .container{
+      display:flex;
+      min-height:100vh;
+    }
+    .sidebar{
+      width:260px;
+      background:#111827;
+      border-right:1px solid #1f2937;
+      padding:20px 14px;
+    }
+    .logo{
+      font-size:22px;
+      font-weight:600;
+      margin-bottom:25px;
+      padding:10px 12px;
+    }
+    .menu{list-style:none;}
+    .menu li{margin-bottom:8px;}
+    .menu li a{
+      display:block;
+      text-decoration:none;
+      color:#d1d5db;
+      padding:12px 14px;
+      border-radius:10px;
+      transition:0.3s;
+    }
+    .menu li a:hover,
+    .menu li a.active{
+      background:#2563eb;
+      color:#fff;
+    }
+    .main{
+      flex:1;
+      background:linear-gradient(to bottom,#0b1020,#111827);
+    }
+    .topbar{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:18px 24px;
+      border-bottom:1px solid #1f2937;
+    }
+    .user{
+      width:40px;
+      height:40px;
+      background:#2563eb;
+      border-radius:50%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:bold;
+    }
+    .content{
+      padding:30px;
+    }
+    .page-box{
+      background:#111827;
+      border:1px solid #374151;
+      border-radius:18px;
+      padding:24px;
+    }
+    .question-card{
+      background:#1f2937;
+      border-radius:14px;
+      padding:18px;
+      margin-top:16px;
+    }
+    .question-card h3{
+      margin-bottom:10px;
+      color:#93c5fd;
+    }
+    .question-card p{
+      line-height:1.7;
+      color:#d1d5db;
+    }
+    @media (max-width:768px){
+      .container{flex-direction:column;}
+      .sidebar{
+        width:100%;
+        border-right:none;
+        border-bottom:1px solid #1f2937;
+      }
+      .content{padding:20px;}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <aside class="sidebar">
+      <div class="logo">AI Learning Assistant</div>
+      <ul class="menu">
+       <li><a href="Dashboard.html">Dashboard</a></li>
+        <li><a href="search.html" class="active">New Chat</a></li>
+        <li><a href="history.html">History</a></li>
+        <li><a href="search.html">Search Chat</a></li>
+        <li><a href="project.html">Projects</a></li>
+        <li><a href="quiz.html">Quiz</a></li>
+        <li><a href="Example Questions.html">Example Questions</a></li>
+        <li><a href="Practice.html">Practice</a></li>
+        <li><a href="Video Class.html">Video Class</a></li>
+        <li><a href="chat.html">Chat</a></li>
+      </ul>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <h1>Example Questions</h1>
+        <div class="user">G</div>
+      </div>
+
+      <div class="content">
+        <div class="page-box">
+          <h2>Sample Questions for Students</h2>
+
+          <div class="question-card">
+            <h3>1. Java</h3>
+            <p>Explain the four pillars of Object-Oriented Programming with simple examples.</p>
+          </div>
+
+          <div class="question-card">
+            <h3>2. Python</h3>
+            <p>Write a Python program to find the largest number in a list.</p>
+          </div>
+
+          <div class="question-card">
+            <h3>3. HTML/CSS</h3>
+            <p>What is the difference between inline, internal, and external CSS?</p>
+          </div>
+
+          <div class="question-card">
+            <h3>4. DBMS</h3>
+            <p>Explain primary key and foreign key with an example.</p>
+          </div>
+
+          <div class="question-card">
+            <h3>5. Data Structures</h3>
+            <p>What is the difference between stack and queue?</p>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

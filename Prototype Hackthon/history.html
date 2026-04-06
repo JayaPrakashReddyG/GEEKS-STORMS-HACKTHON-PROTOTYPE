@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>History - AI Learning Assistant</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    body {
+      background: #0b1020;
+      color: #ffffff;
+      min-height: 100vh;
+    }
+
+    .container {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: 260px;
+      background: #111827;
+      border-right: 1px solid #1f2937;
+      padding: 20px 14px;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 25px;
+      padding: 10px 12px;
+    }
+
+    .menu {
+      list-style: none;
+    }
+
+    .menu li {
+      margin-bottom: 8px;
+    }
+
+    .menu li a {
+      display: block;
+      text-decoration: none;
+      color: #d1d5db;
+      padding: 12px 14px;
+      border-radius: 10px;
+      transition: 0.3s;
+      font-size: 15px;
+    }
+
+    .menu li a:hover,
+    .menu li a.active {
+      background: #2563eb;
+      color: #ffffff;
+    }
+
+    .main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(to bottom, #0b1020, #111827);
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 24px;
+      border-bottom: 1px solid #1f2937;
+      background: rgba(17, 24, 39, 0.7);
+    }
+
+    .topbar h1 {
+      font-size: 24px;
+      font-weight: 600;
+    }
+
+    .user {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #2563eb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+    }
+
+    .content {
+      padding: 30px;
+    }
+
+    .search-box {
+      background: #111827;
+      border: 1px solid #374151;
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 24px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .search-box input {
+      flex: 1;
+      min-width: 250px;
+      padding: 12px;
+      border: none;
+      outline: none;
+      border-radius: 10px;
+      background: #1f2937;
+      color: #ffffff;
+      font-size: 15px;
+    }
+
+    .search-box button {
+      background: #2563eb;
+      color: white;
+      border: none;
+      padding: 12px 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    .search-box button:hover {
+      background: #1d4ed8;
+    }
+
+    .section-title {
+      font-size: 20px;
+      margin-bottom: 18px;
+      color: #f9fafb;
+    }
+
+    .history-list {
+      display: grid;
+      gap: 16px;
+    }
+
+    .history-card {
+      background: #111827;
+      border: 1px solid #374151;
+      border-radius: 16px;
+      padding: 18px;
+      transition: 0.3s;
+    }
+
+    .history-card:hover {
+      border-color: #2563eb;
+      transform: translateY(-2px);
+    }
+
+    .history-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .history-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    .history-date {
+      font-size: 13px;
+      color: #9ca3af;
+    }
+
+    .history-desc {
+      color: #d1d5db;
+      line-height: 1.6;
+      margin-bottom: 14px;
+    }
+
+    .history-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .history-actions button {
+      border: none;
+      padding: 10px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .view-btn {
+      background: #2563eb;
+      color: white;
+    }
+
+    .delete-btn {
+      background: #1f2937;
+      color: #f3f4f6;
+      border: 1px solid #374151;
+    }
+
+    .view-btn:hover {
+      background: #1d4ed8;
+    }
+
+    .delete-btn:hover {
+      background: #374151;
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+      }
+
+      .sidebar {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid #1f2937;
+      }
+
+      .content {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <aside class="sidebar">
+      <div class="logo">AI Learning Assistant</div>
+      <ul class="menu">
+       <li><a href="Dashboard.html">Dashboard</a></li>
+        <li><a href="search.html" class="active">New Chat</a></li>
+        <li><a href="history.html">History</a></li>
+        <li><a href="search.html">Search Chat</a></li>
+        <li><a href="project.html">Projects</a></li>
+        <li><a href="quiz.html">Quiz</a></li>
+        <li><a href="Example Questions.html">Example Questions</a></li>
+        <li><a href="Practice.html">Practice</a></li>
+        <li><a href="Video Class.html">Video Class</a></li>
+        <li><a href="chat.html">Chat</a></li>
+      </ul>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <h1>History</h1>
+        <div class="user">G</div>
+      </div>
+
+      <div class="content">
+        <div class="search-box">
+          <input type="text" id="searchHistory" placeholder="Search your previous chats..." />
+          <button onclick="searchHistory()">Search</button>
+        </div>
+
+        <h2 class="section-title">Recent Learning History</h2>
+
+        <div class="history-list" id="historyList">
+          <div class="history-card">
+            <div class="history-top">
+              <div class="history-title">Java OOP Concepts</div>
+              <div class="history-date">06 Apr 2026</div>
+            </div>
+            <div class="history-desc">
+              Learned about encapsulation, inheritance, polymorphism, and abstraction with simple examples.
+            </div>
+            <div class="history-actions">
+              <button class="view-btn">View</button>
+              <button class="delete-btn">Delete</button>
+            </div>
+          </div>
+
+          <div class="history-card">
+            <div class="history-top">
+              <div class="history-title">HTML CSS Practice Questions</div>
+              <div class="history-date">05 Apr 2026</div>
+            </div>
+            <div class="history-desc">
+              Practiced beginner to intermediate level questions in HTML and CSS for web development.
+            </div>
+            <div class="history-actions">
+              <button class="view-btn">View</button>
+              <button class="delete-btn">Delete</button>
+            </div>
+          </div>
+
+          <div class="history-card">
+            <div class="history-top">
+              <div class="history-title">DBMS Quiz Preparation</div>
+              <div class="history-date">04 Apr 2026</div>
+            </div>
+            <div class="history-desc">
+              Reviewed important DBMS questions, normalization, keys, and SQL concepts for quiz practice.
+            </div>
+            <div class="history-actions">
+              <button class="view-btn">View</button>
+              <button class="delete-btn">Delete</button>
+            </div>
+          </div>
+
+          <div class="history-card">
+            <div class="history-top">
+              <div class="history-title">AI Project Ideas</div>
+              <div class="history-date">03 Apr 2026</div>
+            </div>
+            <div class="history-desc">
+              Explored AI-based student projects including chatbot, smart attendance, and learning assistant.
+            </div>
+            <div class="history-actions">
+              <button class="view-btn">View</button>
+              <button class="delete-btn">Delete</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    function searchHistory() {
+      let input = document.getElementById("searchHistory").value.toLowerCase();
+      let cards = document.querySelectorAll(".history-card");
+
+      cards.forEach(card => {
+        let text = card.innerText.toLowerCase();
+        if (text.includes(input)) {
+          card.style.display = "block";
+        } else {
+          card.style.display = "none";
+        }
+      });
+    }
+
+    let deleteButtons = document.querySelectorAll(".delete-btn");
+    deleteButtons.forEach(button => {
+      button.addEventListener("click", function() {
+        this.closest(".history-card").remove();
+      });
+    });
+
+    let viewButtons = document.querySelectorAll(".view-btn");
+    viewButtons.forEach(button => {
+      button.addEventListener("click", function() {
+        alert("Open full chat history here.");
+      });
+    });
+  </script>
+</body>
+</html>

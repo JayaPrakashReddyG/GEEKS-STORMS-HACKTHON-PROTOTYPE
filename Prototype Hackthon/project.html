@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects - AI Learning Assistant</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    body {
+      background: #0b1020;
+      color: #ffffff;
+      min-height: 100vh;
+    }
+
+    .container {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: 260px;
+      background: #111827;
+      border-right: 1px solid #1f2937;
+      padding: 20px 14px;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 25px;
+      padding: 10px 12px;
+    }
+
+    .menu {
+      list-style: none;
+    }
+
+    .menu li {
+      margin-bottom: 8px;
+    }
+
+    .menu li a {
+      display: block;
+      text-decoration: none;
+      color: #d1d5db;
+      padding: 12px 14px;
+      border-radius: 10px;
+      transition: 0.3s;
+      font-size: 15px;
+    }
+
+    .menu li a:hover,
+    .menu li a.active {
+      background: #2563eb;
+      color: #ffffff;
+    }
+
+    .main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(to bottom, #0b1020, #111827);
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 24px;
+      border-bottom: 1px solid #1f2937;
+      background: rgba(17, 24, 39, 0.7);
+    }
+
+    .topbar h1 {
+      font-size: 24px;
+      font-weight: 600;
+    }
+
+    .user {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #2563eb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+    }
+
+    .content {
+      padding: 30px;
+    }
+
+    .intro-box {
+      background: linear-gradient(135deg, #1e40af, #2563eb);
+      border-radius: 20px;
+      padding: 28px;
+      margin-bottom: 24px;
+    }
+
+    .intro-box h2 {
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+
+    .intro-box p {
+      color: #e5e7eb;
+      line-height: 1.6;
+      font-size: 15px;
+    }
+
+    .search-filter {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .search-filter input,
+    .search-filter select {
+      background: #111827;
+      border: 1px solid #374151;
+      color: #ffffff;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 15px;
+      outline: none;
+    }
+
+    .search-filter input {
+      flex: 1;
+      min-width: 250px;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .project-card {
+      background: #111827;
+      border: 1px solid #374151;
+      border-radius: 18px;
+      padding: 22px;
+      transition: 0.3s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+      border-color: #2563eb;
+    }
+
+    .project-tag {
+      display: inline-block;
+      background: #1f2937;
+      color: #93c5fd;
+      padding: 6px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      margin-bottom: 14px;
+    }
+
+    .project-card h3 {
+      font-size: 20px;
+      margin-bottom: 10px;
+      color: #ffffff;
+    }
+
+    .project-card p {
+      color: #d1d5db;
+      line-height: 1.6;
+      font-size: 14px;
+      margin-bottom: 16px;
+    }
+
+    .project-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .level {
+      font-size: 13px;
+      color: #9ca3af;
+    }
+
+    .project-btn {
+      background: #2563eb;
+      color: #ffffff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .project-btn:hover {
+      background: #1d4ed8;
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+      }
+
+      .sidebar {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid #1f2937;
+      }
+
+      .content {
+        padding: 20px;
+      }
+
+      .intro-box h2 {
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <aside class="sidebar">
+      <div class="logo">AI Learning Assistant</div>
+      <ul class="menu">
+        <li><a href="Dashboard.html">Dashboard</a></li>
+        <li><a href="search.html" class="active">New Chat</a></li>
+        <li><a href="history.html">History</a></li>
+        <li><a href="search.html">Search Chat</a></li>
+        <li><a href="project.html">Projects</a></li>
+        <li><a href="quiz.html">Quiz</a></li>
+        <li><a href="Example Questions.html">Example Questions</a></li>
+        <li><a href="Practice.html">Practice</a></li>
+        <li><a href="Video Class.html">Video Class</a></li>
+        <li><a href="chat.html">Chat</a></li>
+      </ul>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <h1>Projects</h1>
+        <div class="user">G</div>
+      </div>
+
+      <div class="content">
+        <div class="intro-box">
+          <h2>Explore Student Projects</h2>
+          <p>
+            Discover beginner to advanced project ideas in AI, Web Development,
+            Java, Python, DBMS, and Full Stack. Learn by building real-world applications.
+          </p>
+        </div>
+
+        <div class="search-filter">
+          <input type="text" id="projectSearch" placeholder="Search projects..." onkeyup="filterProjects()" />
+          <select id="levelFilter" onchange="filterProjects()">
+            <option value="all">All Levels</option>
+            <option value="beginner">Beginner</option>
+            <option value="intermediate">Intermediate</option>
+            <option value="advanced">Advanced</option>
+          </select>
+        </div>
+
+        <div class="project-grid" id="projectGrid">
+          <div class="project-card" data-level="beginner">
+            <span class="project-tag">Web Development</span>
+            <h3>Personal Portfolio Website</h3>
+            <p>Create a responsive portfolio using HTML, CSS, and JavaScript to showcase skills, projects, and contact details.</p>
+            <div class="project-footer">
+              <span class="level">Level: Beginner</span>
+              <button class="project-btn">View Project</button>
+            </div>
+          </div>
+
+          <div class="project-card" data-level="intermediate">
+            <span class="project-tag">AI Project</span>
+            <h3>AI Learning Assistant</h3>
+            <p>Build an AI-based student assistant with dashboard, chat, quizzes, history, and practice features.</p>
+            <div class="project-footer">
+              <span class="level">Level: Intermediate</span>
+              <button class="project-btn">View Project</button>
+            </div>
+          </div>
+
+          <div class="project-card" data-level="beginner">
+            <span class="project-tag">Java</span>
+            <h3>Student Management System</h3>
+            <p>Develop a Java project to add, update, search, and delete student records using file handling or database.</p>
+            <div class="project-footer">
+              <span class="level">Level: Beginner</span>
+              <button class="project-btn">View Project</button>
+            </div>
+          </div>
+
+          <div class="project-card" data-level="advanced">
+            <span class="project-tag">Python / ML</span>
+            <h3>Movie Genre Prediction</h3>
+            <p>Use machine learning with TF-IDF and classification models to predict movie genres from plot summaries.</p>
+            <div class="project-footer">
+              <span class="level">Level: Advanced</span>
+              <button class="project-btn">View Project</button>
+            </div>
+          </div>
+
+          <div class="project-card" data-level="intermediate">
+            <span class="project-tag">Full Stack</span>
+            <h3>Online Voting System</h3>
+            <p>Build a secure voting application with login, candidate list, result panel, and admin dashboard.</p>
+            <div class="project-footer">
+              <span class="level">Level: Intermediate</span>
+              <button class="project-btn">View Project</button>
+            </div>
+          </div>
+
+          <div class="project-card" data-level="advanced">
+            <span class="project-tag">Database / Analytics</span>
+            <h3>Student Attendance Dashboard</h3>
+            <p>Create an attendance system with graphs, reports, search by roll number, PDF export, and percentage analytics.</p>
+            <div class="project-footer">
+              <span class="level">Level: Advanced</span>
+              <button class="project-btn">View Project</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    function filterProjects() {
+      const searchValue = document.getElementById("projectSearch").value.toLowerCase();
+      const levelValue = document.getElementById("levelFilter").value;
+      const cards = document.querySelectorAll(".project-card");
+
+      cards.forEach(card => {
+        const text = card.innerText.toLowerCase();
+        const level = card.getAttribute("data-level");
+
+        const matchesSearch = text.includes(searchValue);
+        const matchesLevel = levelValue === "all" || level === levelValue;
+
+        if (matchesSearch && matchesLevel) {
+          card.style.display = "block";
+        } else {
+          card.style.display = "none";
+        }
+      });
+    }
+  </script>
+</body>
+</html>

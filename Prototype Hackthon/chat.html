@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chat - AI Learning Assistant</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    body {
+      background: #0b1020;
+      color: white;
+      min-height: 100vh;
+    }
+
+    .container {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: 260px;
+      background: #111827;
+      border-right: 1px solid #1f2937;
+      padding: 20px 14px;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: 600;
+      margin-bottom: 25px;
+      padding: 10px 12px;
+    }
+
+    .menu {
+      list-style: none;
+    }
+
+    .menu li {
+      margin-bottom: 8px;
+    }
+
+    .menu li a {
+      display: block;
+      text-decoration: none;
+      color: #d1d5db;
+      padding: 12px 14px;
+      border-radius: 10px;
+      transition: 0.3s;
+      font-size: 15px;
+    }
+
+    .menu li a:hover,
+    .menu li a.active {
+      background: #2563eb;
+      color: #fff;
+    }
+
+    .main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(to bottom, #0b1020, #111827);
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 24px;
+      border-bottom: 1px solid #1f2937;
+    }
+
+    .topbar h1 {
+      font-size: 24px;
+      font-weight: 600;
+    }
+
+    .user {
+      width: 40px;
+      height: 40px;
+      background: #2563eb;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+    }
+
+    .chat-area {
+      flex: 1;
+      overflow-y: auto;
+      padding: 25px;
+    }
+
+    .chat-container {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-width: 900px;
+    }
+
+    .message {
+      max-width: 70%;
+      padding: 14px 18px;
+      border-radius: 16px;
+      line-height: 1.6;
+      font-size: 15px;
+    }
+
+    .bot {
+      background: #1f2937;
+      color: #e5e7eb;
+      align-self: flex-start;
+      border-bottom-left-radius: 4px;
+    }
+
+    .user-msg {
+      background: #2563eb;
+      color: white;
+      align-self: flex-end;
+      border-bottom-right-radius: 4px;
+    }
+
+    .typing {
+      font-style: italic;
+      color: #cbd5e1;
+      background: #1f2937;
+      align-self: flex-start;
+    }
+
+    .input-box {
+      padding: 18px 24px;
+      border-top: 1px solid #1f2937;
+      display: flex;
+      gap: 12px;
+      background: #111827;
+    }
+
+    .input-box input {
+      flex: 1;
+      padding: 14px;
+      border: none;
+      outline: none;
+      border-radius: 12px;
+      background: #1f2937;
+      color: white;
+      font-size: 15px;
+    }
+
+    .input-box button {
+      background: #2563eb;
+      border: none;
+      color: white;
+      padding: 14px 20px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    .input-box button:hover {
+      background: #1d4ed8;
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+      }
+
+      .sidebar {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid #1f2937;
+      }
+
+      .message {
+        max-width: 90%;
+      }
+
+      .input-box {
+        padding: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <aside class="sidebar">
+      <div class="logo">AI Learning Assistant</div>
+      <ul class="menu">
+       <li><a href="Dashboard.html">Dashboard</a></li>
+        <li><a href="search.html" class="active">New Chat</a></li>
+        <li><a href="history.html">History</a></li>
+        <li><a href="history.html">Search Chat</a></li>
+        <li><a href="project.html">Projects</a></li>
+        <li><a href="quiz.html">Quiz</a></li>
+        <li><a href="Example Questions.html">Example Questions</a></li>
+        <li><a href="Practice.html">Practice</a></li>
+        <li><a href="Video Class.html">Video Class</a></li>
+        <li><a href="chat.html">Chat</a></li>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <h1>Chat</h1>
+        <div class="user">G</div>
+      </div>
+
+      <div class="chat-area" id="chatArea">
+        <div class="chat-container" id="chatContainer">
+          <div class="message bot">
+            Hello! I am your AI Learning Assistant. Ask me about Java, Python, HTML, CSS, DBMS, projects, quiz, or practice.
+          </div>
+        </div>
+      </div>
+
+      <div class="input-box">
+        <input type="text" id="chatInput" placeholder="Type your message..." />
+        <button onclick="sendMessage()">Send</button>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const chatInput = document.getElementById("chatInput");
+    const chatContainer = document.getElementById("chatContainer");
+    const chatArea = document.getElementById("chatArea");
+
+    function addMessage(text, className) {
+      const div = document.createElement("div");
+      div.className = "message " + className;
+      div.textContent = text;
+      chatContainer.appendChild(div);
+      chatArea.scrollTop = chatArea.scrollHeight;
+      return div;
+    }
+
+    function getBotReply(message) {
+      const msg = message.toLowerCase();
+
+      if (msg.includes("hello") || msg.includes("hi")) {
+        return "Hello! How can I help you in your learning today?";
+      } 
+      else if (msg.includes("java")) {
+        return "Java is an object-oriented programming language. You can learn OOP, collections, exception handling, multithreading, and file handling in Java.";
+      } 
+      else if (msg.includes("python")) {
+        return "Python is easy to learn and useful for web development, machine learning, automation, and data science.";
+      } 
+      else if (msg.includes("html")) {
+        return "HTML is used to create the structure of web pages using elements like headings, paragraphs, images, links, and forms.";
+      } 
+      else if (msg.includes("css")) {
+        return "CSS is used to style web pages. It controls colors, fonts, spacing, layouts, and responsiveness.";
+      } 
+      else if (msg.includes("javascript")) {
+        return "JavaScript adds interactivity to websites. It is used for buttons, forms, validation, animations, and DOM manipulation.";
+      } 
+      else if (msg.includes("dbms")) {
+        return "DBMS stands for Database Management System. It helps store, manage, and retrieve data efficiently.";
+      } 
+      else if (msg.includes("quiz")) {
+        return "You can use the Quiz page to test your knowledge with multiple choice questions and score tracking.";
+      } 
+      else if (msg.includes("project")) {
+        return "Projects help you learn practically. Good examples are portfolio website, student management system, AI learning assistant, and attendance dashboard.";
+      } 
+      else if (msg.includes("practice")) {
+        return "Practice daily with coding questions, theory questions, quiz tests, and mini projects to improve your skills.";
+      } 
+      else if (msg.includes("video")) {
+        return "The Video Class page can contain learning videos for Java, Python, Web Development, DBMS, and more.";
+      } 
+      else if (msg.includes("oop")) {
+        return "OOP stands for Object-Oriented Programming. Its main concepts are Encapsulation, Inheritance, Polymorphism, and Abstraction.";
+      } 
+      else if (msg.includes("thank")) {
+        return "You are welcome. Keep learning and practicing every day.";
+      } 
+      else {
+        return "I understand your message. You can connect this chat to a real AI backend later for advanced answers.";
+      }
+    }
+
+    function sendMessage() {
+      const text = chatInput.value.trim();
+
+      if (text === "") return;
+
+      addMessage(text, "user-msg");
+      chatInput.value = "";
+
+      const typingMsg = addMessage("Typing...", "typing");
+
+      setTimeout(() => {
+        typingMsg.remove();
+        const reply = getBotReply(text);
+        addMessage(reply, "bot");
+      }, 800);
+    }
+
+    chatInput.addEventListener("keypress", function(event) {
+      if (event.key === "Enter") {
+        sendMessage();
+      }
+    });
+  </script>
+</body>
+</html>

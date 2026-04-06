@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>New Chat - AI Learning Assistant</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    body {
+      background: #0b1020;
+      color: #ffffff;
+      min-height: 100vh;
+    }
+
+    .container {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: 260px;
+      background: #111827;
+      border-right: 1px solid #1f2937;
+      padding: 20px 14px;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 25px;
+      padding: 10px 12px;
+    }
+
+    .menu {
+      list-style: none;
+    }
+
+    .menu li {
+      margin-bottom: 8px;
+    }
+
+    .menu li a {
+      display: block;
+      text-decoration: none;
+      color: #d1d5db;
+      padding: 12px 14px;
+      border-radius: 10px;
+      transition: 0.3s;
+      font-size: 15px;
+    }
+
+    .menu li a:hover,
+    .menu li a.active {
+      background: #2563eb;
+      color: #ffffff;
+    }
+
+    .main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(to bottom, #0b1020, #111827);
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 24px;
+      border-bottom: 1px solid #1f2937;
+      background: rgba(17, 24, 39, 0.7);
+    }
+
+    .topbar h1 {
+      font-size: 24px;
+      font-weight: 600;
+    }
+
+    .topbar .user {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #2563eb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+    }
+
+    .chat-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 30px;
+    }
+
+    .welcome-box {
+      max-width: 800px;
+      margin: auto;
+      text-align: center;
+    }
+
+    .welcome-box h2 {
+      font-size: 38px;
+      font-weight: 500;
+      margin-bottom: 16px;
+      color: #f9fafb;
+    }
+
+    .welcome-box p {
+      font-size: 17px;
+      color: #9ca3af;
+      line-height: 1.6;
+      margin-bottom: 30px;
+    }
+
+    .suggestions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .suggestion-btn {
+      background: #1f2937;
+      border: 1px solid #374151;
+      color: #f3f4f6;
+      padding: 12px 18px;
+      border-radius: 24px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .suggestion-btn:hover {
+      background: #2563eb;
+      border-color: #2563eb;
+    }
+
+    .input-section {
+      max-width: 900px;
+      width: 100%;
+      margin: 0 auto;
+      background: #111827;
+      border: 1px solid #374151;
+      border-radius: 24px;
+      padding: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    .input-section textarea {
+      width: 100%;
+      min-height: 90px;
+      resize: none;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: #ffffff;
+      font-size: 16px;
+      padding: 8px;
+    }
+
+    .input-section textarea::placeholder {
+      color: #9ca3af;
+    }
+
+    .input-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .left-tools,
+    .right-tools {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .tool-btn,
+    .send-btn,
+    .mode-select {
+      border: none;
+      border-radius: 18px;
+      padding: 10px 16px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .tool-btn {
+      background: #1f2937;
+      color: #ffffff;
+    }
+
+    .tool-btn:hover {
+      background: #374151;
+    }
+
+    .mode-select {
+      background: #1f2937;
+      color: #ffffff;
+      outline: none;
+    }
+
+    .send-btn {
+      background: #2563eb;
+      color: #ffffff;
+    }
+
+    .send-btn:hover {
+      background: #1d4ed8;
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+      }
+
+      .sidebar {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid #1f2937;
+      }
+
+      .welcome-box h2 {
+        font-size: 28px;
+      }
+
+      .chat-area {
+        padding: 20px;
+      }
+
+      .input-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <aside class="sidebar">
+      <div class="logo">AI Learning Assistant</div>
+      <ul class="menu">
+        <li><a href="Dashboard.html">Dashboard</a></li>
+        <li><a href="search.html" class="active">New Chat</a></li>
+        <li><a href="history.html">History</a></li>
+        <li><a href="history.html">Search Chat</a></li>
+        <li><a href="project.html">Projects</a></li>
+        <li><a href="quiz.html">Quiz</a></li>
+        <li><a href="Example Questions.html">Example Questions</a></li>
+        <li><a href="Practice.html">Practice</a></li>
+        <li><a href="Video Class.html">Video Class</a></li>
+        <li><a href="chat.html">Chat</a></li>
+      </ul>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <h1>New Chat</h1>
+        <div class="user">G</div>
+      </div>
+
+      <div class="chat-area">
+        <div class="welcome-box">
+          <h2>Start a New Learning Conversation</h2>
+          <p>
+            Ask doubts, learn concepts, get quiz questions, practice examples,
+            and explore projects with your AI-Powered Learning Assistant.
+          </p>
+
+          <div class="suggestions">
+            <button class="suggestion-btn" onclick="fillPrompt('Explain Java OOP concepts with examples')">Java OOP</button>
+            <button class="suggestion-btn" onclick="fillPrompt('Give me HTML, CSS, and JavaScript practice questions')">Web Practice</button>
+            <button class="suggestion-btn" onclick="fillPrompt('Create a quiz on DBMS basics')">DBMS Quiz</button>
+            <button class="suggestion-btn" onclick="fillPrompt('Suggest student project ideas using AI')">AI Projects</button>
+          </div>
+        </div>
+
+        <div class="input-section">
+          <textarea id="chatInput" placeholder="Type your message here..."></textarea>
+
+          <div class="input-bottom">
+            <div class="left-tools">
+              <button class="tool-btn">+ Add</button>
+              <button class="tool-btn">Tools</button>
+            </div>
+
+            <div class="right-tools">
+              <select class="mode-select">
+                <option>Fast</option>
+                <option>Balanced</option>
+                <option>Advanced</option>
+              </select>
+              <button class="send-btn" onclick="startChat()">Send</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    function fillPrompt(text) {
+      document.getElementById("chatInput").value = text;
+    }
+
+    function startChat() {
+      const input = document.getElementById("chatInput").value.trim();
+
+      if (input === "") {
+        alert("Please enter a message.");
+        return;
+      }
+
+      alert("New Chat Started: " + input);
+    }
+  </script>
+</body>
+</html>

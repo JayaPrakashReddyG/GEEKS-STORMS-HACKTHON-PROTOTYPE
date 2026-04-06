@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Practice - AI Learning Assistant</title>
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:"Segoe UI", Arial, sans-serif;
+    }
+    body{
+      background:#0b1020;
+      color:white;
+      min-height:100vh;
+    }
+    .container{
+      display:flex;
+      min-height:100vh;
+    }
+    .sidebar{
+      width:260px;
+      background:#111827;
+      border-right:1px solid #1f2937;
+      padding:20px 14px;
+    }
+    .logo{
+      font-size:22px;
+      font-weight:600;
+      margin-bottom:25px;
+      padding:10px 12px;
+    }
+    .menu{list-style:none;}
+    .menu li{margin-bottom:8px;}
+    .menu li a{
+      display:block;
+      text-decoration:none;
+      color:#d1d5db;
+      padding:12px 14px;
+      border-radius:10px;
+      transition:0.3s;
+    }
+    .menu li a:hover,
+    .menu li a.active{
+      background:#2563eb;
+      color:#fff;
+    }
+    .main{
+      flex:1;
+      background:linear-gradient(to bottom,#0b1020,#111827);
+    }
+    .topbar{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:18px 24px;
+      border-bottom:1px solid #1f2937;
+    }
+    .user{
+      width:40px;
+      height:40px;
+      background:#2563eb;
+      border-radius:50%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:bold;
+    }
+    .content{
+      padding:30px;
+    }
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:20px;
+    }
+    .card{
+      background:#111827;
+      border:1px solid #374151;
+      border-radius:18px;
+      padding:22px;
+      transition:0.3s;
+    }
+    .card:hover{
+      border-color:#2563eb;
+      transform:translateY(-4px);
+    }
+    .card h3{
+      margin-bottom:12px;
+      color:#93c5fd;
+    }
+    .card p{
+      color:#d1d5db;
+      line-height:1.7;
+      margin-bottom:14px;
+    }
+    .card button{
+      background:#2563eb;
+      border:none;
+      color:white;
+      padding:10px 16px;
+      border-radius:10px;
+      cursor:pointer;
+    }
+    .card button:hover{
+      background:#1d4ed8;
+    }
+    @media (max-width:768px){
+      .container{flex-direction:column;}
+      .sidebar{
+        width:100%;
+        border-right:none;
+        border-bottom:1px solid #1f2937;
+      }
+      .content{padding:20px;}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <aside class="sidebar">
+      <div class="logo">AI Learning Assistant</div>
+      <ul class="menu">
+       <li><a href="Dashboard.html">Dashboard</a></li>
+        <li><a href="search.html" class="active">New Chat</a></li>
+        <li><a href="history.html">History</a></li>
+        <li><a href="search.html">Search Chat</a></li>
+        <li><a href="project.html">Projects</a></li>
+        <li><a href="quiz.html">Quiz</a></li>
+        <li><a href="Example Questions.html">Example Questions</a></li>
+        <li><a href="Practice.html">Practice</a></li>
+        <li><a href="Video Class.html">Video Class</a></li>
+        <li><a href="chat.html">Chat</a></li>
+      </ul>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <h1>Practice</h1>
+        <div class="user">G</div>
+      </div>
+
+      <div class="content">
+        <div class="grid">
+          <div class="card">
+            <h3>Java Practice</h3>
+            <p>Practice OOP, collections, strings, arrays, exception handling, and programs.</p>
+            <button>Start Practice</button>
+          </div>
+
+          <div class="card">
+            <h3>Python Practice</h3>
+            <p>Work on loops, functions, lists, dictionaries, file handling, and mini problems.</p>
+            <button>Start Practice</button>
+          </div>
+
+          <div class="card">
+            <h3>Web Practice</h3>
+            <p>Practice HTML, CSS, JavaScript, responsive layout, forms, and DOM questions.</p>
+            <button>Start Practice</button>
+          </div>
+
+          <div class="card">
+            <h3>DBMS Practice</h3>
+            <p>Practice SQL queries, normalization, keys, transactions, and ER model concepts.</p>
+            <button>Start Practice</button>
+          </div>
+
+          <div class="card">
+            <h3>DSA Practice</h3>
+            <p>Solve array, string, linked list, stack, queue, and dynamic programming problems.</p>
+            <button>Start Practice</button>
+          </div>
+
+          <div class="card">
+            <h3>Interview Practice</h3>
+            <p>Prepare technical questions, aptitude, coding rounds, and HR interview topics.</p>
+            <button>Start Practice</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

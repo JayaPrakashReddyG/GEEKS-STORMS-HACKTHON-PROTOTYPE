@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard - AI Learning Assistant</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    body {
+      background: #0b1020;
+      color: #ffffff;
+      min-height: 100vh;
+    }
+
+    .container {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: 260px;
+      background: #111827;
+      border-right: 1px solid #1f2937;
+      padding: 20px 14px;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 25px;
+      padding: 10px 12px;
+    }
+
+    .menu {
+      list-style: none;
+    }
+
+    .menu li {
+      margin-bottom: 8px;
+    }
+
+    .menu li a {
+      display: block;
+      text-decoration: none;
+      color: #d1d5db;
+      padding: 12px 14px;
+      border-radius: 10px;
+      transition: 0.3s;
+      font-size: 15px;
+    }
+
+    .menu li a:hover,
+    .menu li a.active {
+      background: #2563eb;
+      color: #ffffff;
+    }
+
+    .main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(to bottom, #0b1020, #111827);
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 24px;
+      border-bottom: 1px solid #1f2937;
+      background: rgba(17, 24, 39, 0.7);
+    }
+
+    .topbar h1 {
+      font-size: 24px;
+      font-weight: 600;
+    }
+
+    .user {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #2563eb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+    }
+
+    .content {
+      padding: 30px;
+    }
+
+    .welcome-box {
+      background: linear-gradient(135deg, #1d4ed8, #2563eb);
+      border-radius: 20px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+    }
+
+    .welcome-box h2 {
+      font-size: 30px;
+      margin-bottom: 10px;
+    }
+
+    .welcome-box p {
+      color: #e5e7eb;
+      line-height: 1.6;
+      font-size: 16px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+
+    .stat-card {
+      background: #111827;
+      border: 1px solid #374151;
+      border-radius: 18px;
+      padding: 22px;
+      transition: 0.3s;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-4px);
+      border-color: #2563eb;
+    }
+
+    .stat-card h3 {
+      font-size: 16px;
+      color: #d1d5db;
+      margin-bottom: 12px;
+    }
+
+    .stat-card .number {
+      font-size: 30px;
+      font-weight: bold;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .stat-card p {
+      font-size: 14px;
+      color: #9ca3af;
+    }
+
+    .section-title {
+      font-size: 22px;
+      margin-bottom: 16px;
+      color: #f9fafb;
+    }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+
+    .quick-card {
+      background: #111827;
+      border: 1px solid #374151;
+      border-radius: 18px;
+      padding: 20px;
+      transition: 0.3s;
+    }
+
+    .quick-card:hover {
+      transform: translateY(-4px);
+      border-color: #2563eb;
+    }
+
+    .quick-card h3 {
+      margin-bottom: 10px;
+      font-size: 18px;
+      color: #ffffff;
+    }
+
+    .quick-card p {
+      color: #d1d5db;
+      line-height: 1.6;
+      font-size: 14px;
+      margin-bottom: 14px;
+    }
+
+    .quick-card button {
+      background: #2563eb;
+      color: white;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .quick-card button:hover {
+      background: #1d4ed8;
+    }
+
+    .activity-box {
+      background: #111827;
+      border: 1px solid #374151;
+      border-radius: 18px;
+      padding: 22px;
+    }
+
+    .activity-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 0;
+      border-bottom: 1px solid #1f2937;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .activity-item:last-child {
+      border-bottom: none;
+    }
+
+    .activity-left h4 {
+      font-size: 16px;
+      margin-bottom: 5px;
+      color: #ffffff;
+    }
+
+    .activity-left p {
+      color: #9ca3af;
+      font-size: 14px;
+    }
+
+    .activity-time {
+      font-size: 13px;
+      color: #9ca3af;
+      background: #1f2937;
+      padding: 8px 12px;
+      border-radius: 8px;
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+      }
+
+      .sidebar {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid #1f2937;
+      }
+
+      .content {
+        padding: 20px;
+      }
+
+      .welcome-box h2 {
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <aside class="sidebar">
+      <div class="logo">AI Learning Assistant</div>
+      <ul class="menu">
+       <li><a href="Dashboard.html">Dashboard</a></li>
+        <li><a href="search.html" class="active">New Chat</a></li>
+        <li><a href="history.html">History</a></li>
+        <li><a href="search.html">Search Chat</a></li>
+        <li><a href="project.html">Projects</a></li>
+        <li><a href="quiz.html">Quiz</a></li>
+        <li><a href="Example Questions.html">Example Questions</a></li>
+        <li><a href="Practice.html">Practice</a></li>
+        <li><a href="Video Class.html">Video Class</a></li>
+        <li><a href="chat.html">Chat</a></li>
+      </ul>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <h1>Dashboard</h1>
+        <div class="user">G</div>
+      </div>
+
+      <div class="content">
+        <div class="welcome-box">
+          <h2>Welcome to AI-Powered Learning Assistant</h2>
+          <p>
+            Track your learning, continue your chats, practice questions,
+            explore projects, and improve your skills from one dashboard.
+          </p>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <h3>Total Chats</h3>
+            <div class="number">24</div>
+            <p>Your completed AI learning conversations</p>
+          </div>
+
+          <div class="stat-card">
+            <h3>Quizzes Taken</h3>
+            <div class="number">12</div>
+            <p>Subject-wise quizzes attempted so far</p>
+          </div>
+
+          <div class="stat-card">
+            <h3>Practice Sessions</h3>
+            <div class="number">18</div>
+            <p>Daily practice sessions completed</p>
+          </div>
+
+          <div class="stat-card">
+            <h3>Projects Viewed</h3>
+            <div class="number">9</div>
+            <p>Project ideas and examples explored</p>
+          </div>
+        </div>
+
+        <h2 class="section-title">Quick Access</h2>
+        <div class="quick-grid">
+          <div class="quick-card">
+            <h3>New Chat</h3>
+            <p>Start a fresh chat and ask your doubts instantly.</p>
+            <button>Open</button>
+          </div>
+
+          <div class="quick-card">
+            <h3>Quiz</h3>
+            <p>Take subject-based quizzes and test your knowledge.</p>
+            <button>Start Quiz</button>
+          </div>
+
+          <div class="quick-card">
+            <h3>Practice</h3>
+            <p>Practice coding, theory, and important questions.</p>
+            <button>Practice Now</button>
+          </div>
+
+          <div class="quick-card">
+            <h3>Projects</h3>
+            <p>Explore project ideas and build real applications.</p>
+            <button>View Projects</button>
+          </div>
+        </div>
+
+        <h2 class="section-title">Recent Activity</h2>
+        <div class="activity-box">
+          <div class="activity-item">
+            <div class="activity-left">
+              <h4>Java OOP Concepts</h4>
+              <p>Completed chat on encapsulation and inheritance</p>
+            </div>
+            <div class="activity-time">Today</div>
+          </div>
+
+          <div class="activity-item">
+            <div class="activity-left">
+              <h4>HTML & CSS Practice</h4>
+              <p>Worked on styling and layout questions</p>
+            </div>
+            <div class="activity-time">Yesterday</div>
+          </div>
+
+          <div class="activity-item">
+            <div class="activity-left">
+              <h4>DBMS Quiz</h4>
+              <p>Scored 8/10 in fundamentals quiz</p>
+            </div>
+            <div class="activity-time">2 days ago</div>
+          </div>
+
+          <div class="activity-item">
+            <div class="activity-left">
+              <h4>AI Project Ideas</h4>
+              <p>Viewed chatbot and student assistant projects</p>
+            </div>
+            <div class="activity-time">3 days ago</div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
